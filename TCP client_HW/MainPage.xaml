@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TCP_client_HW.MainPage"
+             Title="TCP Client">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,20" Spacing="15">
+
+            <Label Text="TCP Client" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+            
+            <Label Text="Server address (localhost or IP):"/>
+            <Entry x:Name="EntryAddress"
+                   Text="localhost"
+                   Placeholder="localhost or 192.168.1.1"/>
+
+            
+            <Label Text="Port:"/>
+            <Entry x:Name="EntryPort"
+                   Text="5000"
+                   Keyboard="Numeric"
+                   Placeholder="5000"/>
+
+            
+            <Button x:Name="ButtonConnect"
+                    Text="Connect"
+                    Clicked="ButtonConnect_Clicked"
+                    BackgroundColor="Green"
+                    TextColor="White"/>
+
+            
+            <Label Text="Message:"/>
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="EntryMessage"
+                       Placeholder="Enter message..."
+                       IsEnabled="False"
+                       WidthRequest="250"/>
+                <Button x:Name="ButtonSend"
+                        Text="Send"
+                        Clicked="ButtonSend_Clicked"
+                        IsEnabled="False"
+                        BackgroundColor="Blue"
+                        TextColor="White"/>
+            </HorizontalStackLayout>
+
+            
+            <Label Text="Log:" FontAttributes="Bold"/>
+            <Editor x:Name="LogEditor"
+                    IsReadOnly="True"
+                    AutoSize="TextChanges"
+                    Placeholder="Responses will appear here..."/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
